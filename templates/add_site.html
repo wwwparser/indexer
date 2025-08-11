@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Site</title>
+</head>
+<body>
+    <h1>Add Site</h1>
+    <form method="post" enctype="multipart/form-data">
+        <label for="site_name">Site Name:</label>
+        <input type="text" id="site_name" name="site_name"><br><br>
+        <label for="site_url">Site URL:</label>
+        <input type="text" id="site_url" name="site_url"><br><br>
+        <label for="json_file">Upload JSON file:</label>
+        <input type="file" id="json_file" name="json_file"><br><br>
+        <label for="import_url">Import URL:</label>
+        <input type="file" id="import_url" name="import_url"><br><br>
+        <label for="client_id">Client ID:</label>
+        <input type="text" id="client_id" name="client_id"><br><br>
+        <label for="client_secret">Token:</label>
+        <input type="text" id="client_secret" name="token"><br><br>
+        <label for="redirect_uri">Redirect URI:</label>
+        <input type="text" id="redirect_uri" name="redirect_uri"><br><br>
+        <input type="checkbox" id="yandex_check" name="yandex_check">
+        <label for="yandex_check">Yandex Check</label><br>
+        <input type="checkbox" id="google_check" name="google_check">
+        <label for="google_check">Google Check</label><br><br>
+        <input type="submit" value="Add">
+    </form>
+    {% with messages = get_flashed_messages() %}
+		{% if messages %}
+			<ul class="flashes">
+			{% for message in messages %}
+				<li>{{ message }}</li>
+			{% endfor %}
+			</ul>
+		{% endif %}
+	{% endwith %}
+
+</body>
+</html>

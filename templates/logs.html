@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Logs</title>
+	<style>
+		.log-window {
+			height: 300px; /* Adjust the height as needed */
+			overflow-y: auto;
+			background-color: #fefefe;
+			padding: 10px;
+			border: 1px solid #888;
+		}
+	</style>
+</head>
+<body>
+	<h1>Logs</h1>
+	<div class="log-window">
+		<pre>
+			{% for log in logs %}
+				{{ log }}
+			{% endfor %}
+		</pre>
+	</div>
+</body>
+</html>

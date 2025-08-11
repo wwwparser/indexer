@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report</title>
+</head>
+<body>
+    <h1>Report</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Site Name</th>
+                <th>Site URL</th>
+                <th>Number of Links</th>
+                <th>Report</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for site in sites %}
+            <tr>
+                <td>{{ site[0] }}</td>
+                <td>{{ site[1] }}</td>
+                <td>{{ site[2] }}</td>
+                <td><a href="{{ url_for('generate_report', site_url=site[1]) }}">Generate Report</a></td>
+                <td><a href="{{ url_for('delete_site', site_name=site[0], site_url=site[1]) }}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
